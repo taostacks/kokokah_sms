@@ -77,7 +77,7 @@
 
         <div class=" flex flex-col sm:flex-row items-start justify-between gap-6 lg:items-center">
             {{-- filter --}}
-            <div class="flex flex-col sm:flex-row gap-3 sm:justify-end w-full">
+            <div class="flex flex-col sm:flex-row gap-3 w-full">
                 <div class="border-[1.5px] border-primary rounded-xl relative px-4 py-3 mt-3 min-w-40 ">
                     <label
                         class="text-sm font-medium text-primary bg-superadmin-bg px-1 py-0.5 absolute left-5 -top-3">Select
@@ -104,7 +104,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap  items-center sm:justify-end gap-3 ">
+            <div class="flex flex-wrap  items-center flex-1 gap-3 md:flex-nowrap">
                 <button
                     class="px-4 py-2 border border-communicationBtn text-sm font-semibold text-primary group rounded-lg hover:bg-communicationBtn transition-colors gap-1 flex items-center">
                     <i class="fa-solid fa-download text-black group-hover:text-primary"></i>

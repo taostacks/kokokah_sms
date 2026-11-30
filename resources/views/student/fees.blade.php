@@ -30,6 +30,16 @@
             overflow-y: scroll;
             position: relative;
         }
+
+        .modal-success-content{
+background: white;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: scroll;
+            position: relative;
+        }
     </style>
     <div class="p-4 md:px-8 space-y-6">
         <!-- Header -->
@@ -41,7 +51,7 @@
                 <button
                     class="px-4 py-2 border border-communicationBtn text-sm font-semibold text-primary group rounded-lg hover:bg-communicationBtn transition-colors gap-1 flex items-center">
                     <i class="fa-solid fa-download text-black group-hover:text-primary"></i>
-                    Export PDF
+                    Download Reciept
                 </button>
                 <div class="flex">
                     <button
@@ -51,12 +61,12 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                         </svg>
-                        Export Excel
+                        View Invoice
                     </button>
                     <button
                         class="px-4 py-2 bg-accent font-semibold gap-1 border border-accent text-black text-xs sm:text-base rounded-r-lg hover:border-accent-hover hover:bg-accent-hover transition-colors flex items-center">
                         <i class="fa-solid fa-print text-black"></i>
-                        Print Broadsheet
+                        Pay Now
                     </button>
                 </div>
             </div>
@@ -251,7 +261,7 @@
 
     <!-- Payment Fee Modal -->
     <div id="paymentSuccessModal" class="modal-overlay bg-primary/50 mb-0">
-        <div class="modal-content p-8 ">
+        <div class="modal-success-content p-8 ">
             <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow mb-4 mx-auto">
                 <i class="fa-solid fa-circle-check text-green550"></i>
             </div>
@@ -363,6 +373,15 @@
                 }
 
             });
+
+            document.getElementById('paymentFeeModal').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Add your form submission logic here
+                    const formData = new FormData(form)
+                    const data = Object.fromEntries(formData.entries())
+                    form.reset()
+                    openPaymentSuccessModal();
+                });
         </script>
     @endpush
 
