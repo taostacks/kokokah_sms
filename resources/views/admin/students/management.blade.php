@@ -1,4 +1,4 @@
-@extends('layouts.admin', ['active' => 'students'])
+@extends('layouts.admin', ['active' => 'student'])
 
 @section('title', 'Student Management')
 @section('page-title', 'Welcome to Kokokah')
@@ -6,7 +6,7 @@
 @section('content')
     <div class="p-4 md:p-8">
         <!-- Header -->
-        <div class="mb-10 flex flex-col sm:flex-col items-start justify-between gap-6">
+        <div class="mb-10 flex flex-col sm:flex-row items-start justify-between gap-6">
             <div class="space-y-2">
                 <h2 class="text-xl font-bold text-primary font-fredoka">Student Management</h2>
                 <p class="text-sm text-primary font-sitka">Manage student information and enrollment</p>
@@ -22,11 +22,11 @@
                         class="px-4 py-2 border font-semibold group border-primary text-primary gap-1 text-sm rounded-l-lg hover:bg-primary hover:text-white transition-colors flex items-center">
                         Bulk Upload Student
                     </button>
-                    <button
+                    <a href="{{ route('admin.students.bio-data') }}"
                         class="px-4 py-2 bg-accent font-semibold gap-1 border border-accent text-black text-sm rounded-r-lg hover:border-accent-hover hover:bg-accent-hover transition-colors flex items-center">
                         <i class="fa-solid fa-plus text-black"></i>
                         Add New Student
-                    </button>
+                </a>
                 </div>
             </div>
         </div>
@@ -131,7 +131,7 @@
         <!-- Student Cards Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
             @for ($i = 1; $i <= 8; $i++)
-                <div class="bg-white rounded-lg border-4 border-orange50 p-4">
+                <a href="{{ route('admin.students.profile-documents') }}"  class="bg-white rounded-lg border-4 border-orange50 p-4">
                     <div class="flex items-start justify-between mb-3">
                         <span class="px-2 py-1 bg-green300 text-black font-mulish font-semibold text-xs rounded">Active</span>
                         <button onclick="openLinkParentModal()" class="text-gray-400 hover:text-primary">
@@ -162,7 +162,7 @@
                             <span class="text-primary flex-1">11/1/2025</span>
                         </div>
                     </div>
-                </div>
+                </a>
             @endfor
         </div>
 

@@ -90,7 +90,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     })->name('dashboard');
 
     Route::get('/students', function () {
-        return view('admin.students.index');
+        return view('admin.students.management');
     })->name('students');
 
     Route::get('/students/bio-data', function () {

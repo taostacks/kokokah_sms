@@ -21,7 +21,7 @@
     </style>
     <div class="p-4 md:p-8">
         <!-- Header -->
-        <div class="mb-10 flex flex-col sm:flex-col items-start justify-between gap-6">
+        <div class="mb-10 flex flex-col sm:flex-row items-start justify-between gap-6">
             <div class="space-y-2">
                 <h2 class="text-xl font-bold text-primary font-fredoka">Staff Management</h2>
                 <p class="text-sm text-primary font-sitka">Manage staff information and enrollment</p>
@@ -194,14 +194,14 @@
         </div>
 
         <!-- Tabs -->
-        <div class="mb-6">
-            <nav class="flex space-x-8" aria-label="Tabs">
+        <div class="mb-6 flex w-auto">
+            <nav class="flex space-x-8 border-b border-black50/20 justify-start" aria-label="Tabs">
                 <button onclick="showTab('staff')" id="tab-staff"
-                    class="py-4 px-1 border-b-2 border-transparent text-primary hover:text-gray-700 hover:border-gray-300 font-medium text-sm">
+                    class="py-4 px-1 border-b-2 border-transparent text-primary font-sitka hover:text-gray-700 hover:border-gray-300 font-medium text-sm">
                     Staff
                 </button>
                 <button onclick="showTab('roles')" id="tab-roles"
-                    class="py-4 px-1 border-b-2 border-transparent text-primary font-medium text-sm hover:text-gray-700 hover:border-gray-300">
+                    class="py-4 px-1 border-b-2 border-transparent text-primary font-sitka font-medium text-sm hover:text-gray-700 hover:border-gray-300">
                     Roles
                 </button>
             </nav>
@@ -209,7 +209,7 @@
 
         <div id="content-staff" class="tab-content hidden">
             <!-- Filters -->
-            <div class="mb-6 flex items-center space-x-4">
+            <div class="mb-6 flex items-center space-x-4 max-w-120 w-full">
                 <!-- Select Session Dropdown -->
                 <div class="border-[1.5px] border-primary rounded-xl relative px-4 py-4 mt-3 w-full">
                     <label
