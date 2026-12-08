@@ -155,7 +155,7 @@
 
                 </nav>
             </div>
-            <div class="border-[1.5px] border-primary rounded-xl relative px-4 py-2 w-full max-w-50">
+            <div id="fees"  class="tab-content border-[1.5px] border-primary rounded-xl relative px-4 py-2 w-full max-w-50">
                 <label class="text-sm font-medium text-primary bg-superadmin-bg px-1 py-0.5 absolute left-5 -top-3">Select
                     Session</label>
                 <select class="w-full outline-none text-primary text-sm">
@@ -209,8 +209,67 @@
 </div>
 
 <div id="payment-history" class="tab-content hidden">
-    <h2>Payment History</h2>
-    <!-- Payment history content -->
+            <div class="flex items-center gap-5 mb-7">
+                <div class="border-[1.5px] border-primary rounded-xl relative px-4 py-4 w-60">
+                    <label
+                        class="text-sm font-medium text-primary bg-superadmin-bg px-1 py-0.5 absolute left-5 -top-3">Select Session</label>
+                    <select class="w-full outline-none text-primary text-sm">
+                        <option>Term</option>
+                        <option selected>2025/2026 First Term</option>
+                    </select>
+                </div>
+                <div class="border-[1.5px] border-primary rounded-xl relative px-4 py-4 w-60">
+                    <label
+                        class="text-sm font-medium text-primary bg-superadmin-bg px-1 py-0.5 absolute left-5 -top-3">Select Term</label>
+                    <select class="w-full outline-none text-primary text-sm">
+                        <option>Term</option>
+                        <option selected>2025/2026 First Term</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Payment History Table -->
+            <div class="bg-white rounded-lg  shadow-lg overflow-hidden">
+                <div class="overflow-x-auto" style="scrollbar-width: none; -ms-overflow-style: none;">
+                    <table class="w-full">
+                        <thead class=" border-b border-gray-200">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-xs font-sitka text-black font-semibold tracking-wider">
+                                    Date</th>
+                                <th class="px-6 py-4 text-left text-xs font-sitka text-black font-semibold tracking-wider">
+                                    Item</th>
+                                <th class="px-6 py-4 text-left text-xs font-sitka text-black font-semibold tracking-wider">
+                                    Amount</th>
+                                <th class="px-6 py-4 text-left text-xs font-sitka text-black font-semibold tracking-wider">
+                                    Method</th>
+                                <th class="px-6 py-4 text-left text-xs font-sitka text-black font-semibold tracking-wider">
+                                    Status</th>
+                                <th class="px-6 py-4 text-left text-xs font-sitka text-black font-semibold tracking-wider">
+                                    Receipt</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @for ($i = 1; $i <= 10; $i++)
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-primary font-sitka">08 Nov</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-primary font-sitka">PTA Fee</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-primary font-sitka">₦5,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-primary font-sitka">Card</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="text-sm text-primary font-sitka">Successful</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <button
+                                            class="px-4 py-2 border border-primary text-primary font-sitka rounded-lg hover:bg-primary hover:text-white text-sm">
+                                            Download
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endfor
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
 </div>
 
 <div id="academic-timeline" class="tab-content hidden">
@@ -219,8 +278,10 @@
 </div>
 
 <div id="documents" class="tab-content hidden">
-    <h2>Documents</h2>
-    <!-- Documents content -->
+    <div class="flex flex-col py-15 items-center gap-4">
+        <h3 class="text-primary text-3xl font-fredoka font-semibold">There are currently no documents.</h3>
+        <button class="text-primary font-sitka text-sm w-60 py-3 rounded-md font-medium bg-accent hover:bg-accent-hover transition-all">Upload Document</button>
+    </div>
 </div>
     </div>
     <script>

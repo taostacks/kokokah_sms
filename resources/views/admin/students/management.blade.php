@@ -131,15 +131,24 @@
         <!-- Student Cards Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
             @for ($i = 1; $i <= 8; $i++)
-                <a href="{{ route('admin.students.profile-documents') }}"  class="bg-white rounded-lg border-4 border-orange50 p-4">
+                <div   class="bg-white rounded-lg border-4 border-orange50 p-4 relative">
                     <div class="flex items-start justify-between mb-3">
                         <span class="px-2 py-1 bg-green300 text-black font-mulish font-semibold text-xs rounded">Active</span>
-                        <button onclick="openLinkParentModal()" class="text-gray-400 hover:text-primary">
+                        <button  class="text-gray-400 hover:text-primary more-btn">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                 <path
                                     d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
                             </svg>
                         </button>
+                         <div
+                        class="action-menu opacity-0 scale-95 pointer-events-none absolute right-2 top-8 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50 transition-all duration-200 ease-out">
+                        <a href="{{ route('admin.students.profile-documents') }}" class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100"> <i class="fa-regular fa-eye"></i>View Profile</a>
+                        <button class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100"><i class="fa-solid fa-pen" ></i>Edit Student</button>
+                        <button onclick="openLinkParentModal()" class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100"><i class="fa-solid fa-user-minus" ></i>Link Parent/Guardian</button>
+                        <button class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100"><i class="fa-regular fa-id-card" ></i>Generate ID Card</button>
+                        <button class="w-full text-left px-4 py-2 text-body5 font-sitka flex items-center gap-2 text-red-600 hover:bg-red-50"><i class="fa-solid fa-trash"></i>Delete Student</button>
+
+                    </div>
                     </div>
                     <h3 class="text-lg font-semibold text-primary font-sitka mb-1">Emmanuel Sanusi Lamido</h3>
                     <p class="text-xs text-primary font-sitka mb-3">Jss 1 - A</p>
@@ -162,7 +171,7 @@
                             <span class="text-primary flex-1">11/1/2025</span>
                         </div>
                     </div>
-                </a>
+                </div>
             @endfor
         </div>
 
@@ -181,71 +190,95 @@
     </div>
 
     <!-- Link Parent Modal -->
-    <div id="linkParentModal" class="fixed inset-0 bg-primary/50 hidden items-center justify-center z-50"
-        style="font-family: 'Sitka', Georgia, serif;">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-3xl mx-4 max-h-[90vh] overflow-y-auto">
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between px-6 py-4">
-                <div>
-                    <h3 class="text-lg font-semibold text-primary font-fredoka">Link Parent</h3>
-                    <p class="text-sm text-primary font-fredoka mt-1">Parents Linked to Samuel Musa Ali</p>
-                </div>
-                <button onclick="closeLinkParentModal()" class="text-gray-400 hover:text-primary transition-colors">
-                    <i class="fa-regular fa-circle-xmark"></i>
-                </button>
+   <div id="linkParentModal" class="fixed inset-0 bg-primary/50 hidden items-center justify-center z-50"
+    style="font-family: 'Sitka', Georgia, serif;">
+
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-3xl mx-4 max-h-[90vh] overflow-y-auto">
+
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-6 py-4">
+            <div>
+                <h3 class="text-lg font-semibold text-primary font-fredoka">Link Parent</h3>
+                <p class="text-sm text-primary font-fredoka mt-1">
+                    Parents Linked to Samuel Musa Ali
+                </p>
             </div>
 
-            <!-- Modal Body -->
-            <div class="px-6 py-6 space-y-6">
-                <!-- Linked Parents Display -->
-                <div class="grid grid-cols-2 gap-4">
-                    <!-- Parent 1 -->
-                    <div class="bg-gray200 rounded-lg p-4 flex items-center justify-between">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-8 h-8 border-2 border-black rounded-full flex items-center justify-center">
-                                <i class="fa-regular fa-user text-black fa-xl"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm font-medium text-primary font-fredoka">Bose Oloude</p>
-                                <p class="text-xs text-primary font-fredoka">boseoloude@gmail.com</p>
-                            </div>
+            <button onclick="closeLinkParentModal()"
+                class="text-gray-400 hover:text-primary transition-colors">
+                <i class="fa-regular fa-circle-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="px-6 py-6 space-y-6">
+
+            <!-- Linked Parents Display -->
+            <div id="linkedParentsList" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <!-- Parent 1 -->
+                <div class="bg-gray200 rounded-lg p-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 border-2 border-black rounded-full flex items-center justify-center">
+                            <i class="fa-regular fa-user text-black fa-xl"></i>
                         </div>
-                        <button class="text-red50 hover:text-red-400 transition-all">
-                            <i class="fa-solid fa-circle-xmark fa-lg"></i>
-                        </button>
+
+                        <div>
+                            <p class="text-sm font-medium text-primary font-fredoka">Bose Oloude</p>
+                            <p class="text-xs text-primary font-fredoka">boseoloude@gmail.com</p>
+                        </div>
                     </div>
 
-                    <!-- Parent 2 -->
-                    <div class="bg-gray200 rounded-lg p-4 flex items-center justify-between">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-8 h-8 border-2 border-black rounded-full flex items-center justify-center">
-                                <i class="fa-regular fa-user text-black fa-xl"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm font-medium text-primary font-fredoka">Bose Oloude</p>
-                                <p class="text-xs text-primary font-fredoka">boseoloude@gmail.com</p>
-                            </div>
-                        </div>
-                        <button class="text-red50 hover:text-red-400 transition-all">
-                            <i class="fa-solid fa-circle-xmark fa-lg"></i>
-                        </button>
-                    </div>
+                    <button type="button" onclick="removeParent(this)"
+                        class="text-red50 hover:text-red-400 transition-all">
+                        <i class="fa-solid fa-circle-xmark fa-lg"></i>
+                    </button>
                 </div>
 
-                <!-- Form Section -->
-                <div>
-                    <h4 class="text-base font-semibold text-primary font-fredoka mb-4">Samuel Musa Ali</h4>
-                    <p class="text-sm text-primary font-fredoka mb-4">Select a parent and the relationship this parent has with this
-                        child.</p>
+                <!-- Parent 2 -->
+                <div class="bg-gray200 rounded-lg p-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 border-2 border-black rounded-full flex items-center justify-center">
+                            <i class="fa-regular fa-user text-black fa-xl"></i>
+                        </div>
 
-                    <div class="grid grid-cols-5 gap-4">
+                        <div>
+                            <p class="text-sm font-medium text-primary font-fredoka">Bose Oloude</p>
+                            <p class="text-xs text-primary font-fredoka">boseoloude@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="removeParent(this)"
+                        class="text-red50 hover:text-red-400 transition-all">
+                        <i class="fa-solid fa-circle-xmark fa-lg"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Form Section -->
+            <div>
+                <h4 class="text-base font-semibold text-primary font-fredoka mb-4">
+                    Samuel Musa Ali
+                </h4>
+
+                <p class="text-sm text-primary font-fredoka mb-4">
+                    Select a parent and the relationship this parent has with this child.
+                </p>
+
+                <!-- Parent Form Rows -->
+                <div id="parentFormList" class="space-y-4">
+
+                    <!-- Initial Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 parent-form-row">
+
                         <!-- Select Parent -->
                         <div class="border-[1.5px] col-span-2 border-primary rounded-xl relative px-4 py-4 mt-3 w-full">
                             <label class="text-sm font-medium text-primary bg-white px-1 py-0.5 absolute left-5 -top-3">
                                 Select Parent
                             </label>
-                            <select
-                                class="w-full outline-none text-primary text-sm">
+
+                            <select name="parent[]" class="w-full outline-none text-primary text-sm">
                                 <option value="">Select...</option>
                                 <option value="parent1">John Doe</option>
                                 <option value="parent2">Jane Smith</option>
@@ -258,40 +291,90 @@
                             <label class="text-sm font-medium text-primary bg-white px-1 py-0.5 absolute left-5 -top-3">
                                 Select Relationship
                             </label>
-                                <select
-                                     class="w-full outline-none text-primary text-sm">
-                                    <option value="">Select...</option>
-                                    <option value="father">Father</option>
-                                    <option value="mother">Mother</option>
-                                    <option value="guardian">Guardian</option>
-                                    <option value="uncle">Uncle</option>
-                                    <option value="aunt">Aunt</option>
-                                </select>
 
+                            <select name="relationship[]" class="w-full outline-none text-primary text-sm">
+                                <option value="">Select...</option>
+                                <option value="father">Father</option>
+                                <option value="mother">Mother</option>
+                                <option value="guardian">Guardian</option>
+                                <option value="uncle">Uncle</option>
+                                <option value="aunt">Aunt</option>
+                            </select>
                         </div>
-                        <button class="px-4 py-2 self-end rounded-lg font-medium bg-accent text-black font-sitka hover:bg-accent-hover transition-colors whitespace-nowrap">
-                                    + Add to list
-                                </button>
+
+                        <!-- Add Button -->
+                        <button type="button" onclick="addParentRow()"
+                            class="px-4 py-2 self-end rounded-lg font-medium bg-accent text-black font-sitka hover:bg-accent-hover transition-colors whitespace-nowrap">
+                            + Add to list
+                        </button>
+
                     </div>
+
                 </div>
             </div>
 
-            <!-- Modal Footer -->
-            <div class="flex items-center justify-end gap-3 px-6 py-4">
-                <button onclick="closeLinkParentModal()"
-                    class="px-6 py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors font-medium"
-                   >
-                    Cancel
-                </button>
-                <button class="px-6 py-2 rounded-lg font-medium transition-colors font-sitka text-black bg-accent hover:bg-accent-hover">
-                    Save Parent
-                </button>
-            </div>
         </div>
+
+        <!-- Modal Footer -->
+        <div class="flex items-center justify-end gap-3 px-6 py-4">
+
+            <button type="button" onclick="closeLinkParentModal()"
+                class="px-6 py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors font-medium">
+                Cancel
+            </button>
+
+            <button type="button"
+                onclick="saveLinkedParents()"
+                class="px-6 py-2 rounded-lg font-medium transition-colors font-sitka text-black bg-accent hover:bg-accent-hover">
+                Save Parent
+            </button>
+
+        </div>
+
     </div>
+</div>
 
     @push('scripts')
         <script>
+            document.addEventListener("DOMContentLoaded", () => {
+            const buttons = document.querySelectorAll(".more-btn");
+            console.log('clicked')
+
+            function closeAllMenus() {
+                document.querySelectorAll(".action-menu").forEach(menu => {
+                    menu.classList.add("opacity-0", "scale-95", "pointer-events-none");
+                    menu.classList.remove("opacity-100", "scale-100");
+                });
+            }
+
+            buttons.forEach(btn => {
+                const menu = btn.nextElementSibling;
+
+                // CLICK → open
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+
+                    const isOpen = menu.classList.contains("opacity-100");
+
+                    closeAllMenus();
+
+                    if (!isOpen) {
+                        menu.classList.remove("opacity-0", "scale-95", "pointer-events-none");
+                        menu.classList.add("opacity-100", "scale-100");
+                    }
+                });
+
+                // DOUBLE CLICK → force close
+                btn.addEventListener("dblclick", (e) => {
+                    e.stopPropagation();
+                    closeAllMenus();
+                });
+            });
+
+            // click outside
+            document.addEventListener("click", closeAllMenus);
+        });
+
             // Link Parent Modal functions
             function openLinkParentModal() {
                 const modal = document.getElementById('linkParentModal');
@@ -315,6 +398,91 @@
                     closeLinkParentModal();
                 }
             });
+
+
+// Remove an already linked parent card
+function removeParent(button) {
+    button.closest('#linkedParentsList > div').remove();
+}
+
+
+// Add another parent selection row
+function addParentRow() {
+
+    const parentFormList = document.getElementById('parentFormList');
+
+    const newRow = document.createElement('div');
+
+    newRow.className = 'grid grid-cols-1 sm:grid-cols-5 gap-4 parent-form-row';
+
+    newRow.innerHTML = `
+        <!-- Select Parent -->
+        <div class="border-[1.5px] col-span-2 border-primary rounded-xl relative px-4 py-4 mt-3 w-full">
+            <label class="text-sm font-medium text-primary bg-white px-1 py-0.5 absolute left-5 -top-3">
+                Select Parent
+            </label>
+
+            <select name="parent[]" class="w-full outline-none text-primary text-sm">
+                <option value="">Select...</option>
+                <option value="parent1">John Doe</option>
+                <option value="parent2">Jane Smith</option>
+                <option value="parent3">Michael Brown</option>
+            </select>
+        </div>
+
+        <!-- Select Relationship -->
+        <div class="border-[1.5px] col-span-2 border-primary rounded-xl relative px-4 py-4 mt-3 w-full">
+            <label class="text-sm font-medium text-primary bg-white px-1 py-0.5 absolute left-5 -top-3">
+                Select Relationship
+            </label>
+
+            <select name="relationship[]" class="w-full outline-none text-primary text-sm">
+                <option value="">Select...</option>
+                <option value="father">Father</option>
+                <option value="mother">Mother</option>
+                <option value="guardian">Guardian</option>
+                <option value="uncle">Uncle</option>
+                <option value="aunt">Aunt</option>
+            </select>
+        </div>
+
+        <!-- Cancel Button -->
+        <button type="button"
+            onclick="this.closest('.parent-form-row').remove()"
+            class="px-4 py-2 self-end rounded-lg font-medium bg-red-100 text-red-600 hover:bg-red-200 transition-colors whitespace-nowrap">
+            Cancel
+        </button>
+    `;
+
+    parentFormList.appendChild(newRow);
+}
+
+
+// Collect selected parents and relationships
+function saveLinkedParents() {
+
+    const rows = document.querySelectorAll('#parentFormList .parent-form-row');
+
+    const selectedParents = [];
+
+    rows.forEach(row => {
+
+        const parent = row.querySelector('[name="parent[]"]').value;
+        const relationship = row.querySelector('[name="relationship[]"]').value;
+
+        if (parent && relationship) {
+            selectedParents.push({
+                parent,
+                relationship
+            });
+        }
+
+    });
+
+    console.log('Selected Parents:', selectedParents);
+
+    // Connect selectedParents to your backend API here.
+}
         </script>
     @endpush
 

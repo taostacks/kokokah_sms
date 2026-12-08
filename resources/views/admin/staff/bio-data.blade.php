@@ -13,7 +13,7 @@
         <div class="p-4 md:p-8 step" data-content='bio-data'>
             <!-- Back Button -->
             <div class="mb-6">
-                <a href="{{ route('admin.staff') }}"
+                <a href="{{ route('admin.staff.management ') }}"
                     class="inline-flex items-center gap-2 text-sm text-black100 hover:text-grey400">
                     <i class="fa-solid fa-arrow-left text-black100"></i>
                     Back to Staff
@@ -264,7 +264,7 @@
         <div class="p-4 md:p-8 step hidden" data-content='kin-details'>
             <!-- Back Button -->
             <div class="mb-6">
-                <a href="{{ route('admin.staff') }}"
+                <a href="{{ route('admin.staff.management') }}"
                     class="inline-flex items-center gap-2 text-sm text-black100 hover:text-grey400">
                     <i class="fa-solid fa-arrow-left text-black100"></i>
                     Back to Staff
@@ -366,7 +366,7 @@
         <div class="p-4 md:p-8 step hidden" data-content='staff-management'>
             <!-- Back Button -->
             <div class="mb-6">
-                <a href="{{ route('admin.staff') }}"
+                <a href="{{ route('admin.staff.management') }}"
                     class="inline-flex items-center gap-2 text-sm text-black100 hover:text-grey400">
                     <i class="fa-solid fa-arrow-left text-black100"></i>
                     Back to Staff
