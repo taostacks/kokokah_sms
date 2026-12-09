@@ -1,4 +1,4 @@
-@extends('layouts.admin', ['active' => 'parent'])
+@extends('layouts.admin', ['active' => 'parents'])
 
 @section('title', 'Add New Parent')
 @section('page-title', 'Welcome to Kokokah')
@@ -13,7 +13,7 @@
    <div class="p-4 md:p-8 step" data-content='bio-data'>
             <!-- Back Button -->
             <div class="mb-6">
-                <a href="{{ route('admin.parents') }}"
+                <a href="{{ route('admin.parents.management') }}"
                     class="inline-flex items-center gap-2 text-sm text-black100 hover:text-grey400">
                     <i class="fa-solid fa-arrow-left text-black100"></i>
                     Back to Parent
@@ -202,7 +202,7 @@
         <div class="p-4 md:p-8 step hidden" data-content='link-children'>
             <!-- Back Button -->
             <div class="mb-6">
-                <a href="{{ route('admin.parents') }}"
+                <a href="{{ route('admin.parents.management') }}"
                     class="inline-flex items-center gap-2 text-sm text-black100 hover:text-grey400">
                     <i class="fa-solid fa-arrow-left text-black100"></i>
                     Back to Parent
@@ -307,10 +307,10 @@
         <div class="p-4 md:p-8 step hidden"  data-content='parent-management'>
             <!-- Back Button -->
             <div class="mb-6">
-                <a href="{{ route('admin.staff') }}"
+                <a href="{{ route('admin.parents.management') }}"
                     class="inline-flex items-center gap-2 text-sm text-black100 hover:text-grey400">
                     <i class="fa-solid fa-arrow-left text-black100"></i>
-                    Back to Staff
+                    Back to Parent
                 </a>
             </div>
 

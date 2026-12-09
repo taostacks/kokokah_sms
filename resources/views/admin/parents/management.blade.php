@@ -22,11 +22,11 @@
                         class="px-2 sm:px-4 py-2 border font-semibold group border-primary text-primary gap-1 text-sm rounded-l-lg hover:bg-primary hover:text-white transition-colors flex items-center">
                         Bulk Upload Parent
                     </button>
-                    <button
+                    <a href="{{ route('admin.parents.add') }}"
                         class="px-2 sm:px-4 py-2 bg-accent font-semibold gap-1 border border-accent text-black text-sm rounded-r-lg hover:border-accent-hover hover:bg-accent-hover transition-colors flex items-center">
                         <i class="fa-solid fa-plus text-black"></i>
                         Add New Parent
-                    </button>
+                </a>
                 </div>
             </div>
         </div>
@@ -149,7 +149,7 @@
 
 
     <!-- Filters -->
-            <div class="mb-6 flex items-center space-x-4">
+            <div class="mb-6 flex items-center space-x-4 max-w-120">
                 <!-- Select Session Dropdown -->
                 <div class="border-[1.5px] border-primary rounded-xl relative px-4 py-4 mt-3 w-full">
                     <label

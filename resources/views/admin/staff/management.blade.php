@@ -41,7 +41,7 @@
                         class="px-4 py-2 bg-accent font-semibold gap-1 border border-accent text-black text-sm rounded-r-lg hover:border-accent-hover hover:bg-accent-hover transition-colors flex items-center">
                         <i class="fa-solid fa-plus text-black"></i>
                         Add New Staff
-                </a>
+                    </a>
                 </div>
             </div>
         </div>
@@ -207,7 +207,7 @@
             </nav>
         </div>
         <div class="flex flex-col gap-5">
-             <!-- Filters -->
+            <!-- Filters -->
             <div class="mb-6 flex items-center space-x-4 max-w-120 w-full">
                 <!-- Select Session Dropdown -->
                 <div class="border-[1.5px] border-primary rounded-xl relative px-4 py-4 mt-3 w-full">
@@ -236,7 +236,7 @@
             </div>
 
             <!-- Search Bar -->
-             <div class="flex-1 relative bg-white rounded-full shadow py-1 mb-10">
+            <div class="flex-1 relative bg-white rounded-full shadow py-1 mb-10">
                 <input type="text" placeholder="Search for classes" class="w-full pl-10 pr-4 py-2 text-sm text-search">
                 <svg class="w-5 h-5 text-search absolute left-3 top-2.5" fill="none" stroke="currentColor"
                     viewBox="0 0 24 24">
@@ -253,45 +253,52 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 @for ($i = 1; $i <= 9; $i++)
                     <div class="bg-white rounded-lg border-4 border-orange50 p-4 relative">
-                    <div class="flex items-start justify-between mb-3">
-                        <span class="px-2 py-1 bg-green300 text-black font-mulish font-semibold text-xs rounded">Active</span>
-                        <button  class="text-gray-400 hover:text-primary more-btn">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                            </svg>
-                        </button>
-                        <div
-                        class="action-menu opacity-0 scale-95 pointer-events-none absolute right-2 top-8 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50 transition-all duration-200 ease-out">
-                        <a href="{{ route('admin.staff.profile-next-of-kin') }}" class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100"> <i class="fa-regular fa-eye"></i>View Profile</a>
-                        <button class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100"><i class="fa-solid fa-pen" ></i>Edit Staff</button>
-                        <button class="w-full text-left px-4 py-2 text-body5 font-sitka flex items-center gap-2 text-red-600 hover:bg-red-50"><i class="fa-solid fa-trash"></i>Delete Student</button>
+                        <div class="flex items-start justify-between mb-3">
+                            <span
+                                class="px-2 py-1 bg-green300 text-black font-mulish font-semibold text-xs rounded">Active</span>
+                            <button class="text-gray-400 hover:text-primary more-btn">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
+                                </svg>
+                            </button>
+                            <div
+                                class="action-menu opacity-0 scale-95 pointer-events-none absolute right-2 top-8 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50 transition-all duration-200 ease-out">
+                                <a href="{{ route('admin.staff.profile-next-of-kin') }}"
+                                    class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100">
+                                    <i class="fa-regular fa-eye"></i>View Profile</a>
+                                <button
+                                    class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100"><i
+                                        class="fa-solid fa-pen"></i>Edit Staff</button>
+                                <button
+                                    class="w-full text-left px-4 py-2 text-body5 font-sitka flex items-center gap-2 text-red-600 hover:bg-red-50"><i
+                                        class="fa-solid fa-trash"></i>Delete Student</button>
 
-                    </div>
-                        {{-- href="{{ route('admin.staff.profile-next-of-kin') }}" --}}
-                    </div>
-                    <h3 class="text-lg font-semibold text-primary font-sitka mb-1">Emmanuel Osho</h3>
-                    <p class="text-xs text-primary font-sitka mb-3">Staff ID: 001</p>
+                            </div>
+                            {{-- href="{{ route('admin.staff.profile-next-of-kin') }}" --}}
+                        </div>
+                        <h3 class="text-lg font-semibold text-primary font-sitka mb-1">Emmanuel Osho</h3>
+                        <p class="text-xs text-primary font-sitka mb-3">Staff ID: 001</p>
 
-                    <div class="space-y-2 text-sm">
-                        <div class="flex items-start font-sitka">
-                            <span class="text-primary w-32 font-semibold">Staff Type:</span>
-                            <span class="text-primary flex-1">Non Academic</span>
-                        </div>
-                        <div class="flex items-start font-sitka">
-                            <span class="text-primary w-32 font-semibold">Phone Number: </span>
-                            <span class="text-primary flex-1"> +234810 000 0000</span>
-                        </div>
-                        <div class="flex items-start font-sitka">
-                            <span class="text-primary w-32 font-semibold">Email: </span>
-                            <span class="text-primary flex-1">myemail@email.com</span>
-                        </div>
-                        <div class="flex items-start font-sitka">
-                            <span class="text-primary w-32 font-semibold">Enrollment:</span>
-                            <span class="text-primary flex-1">11/1/2025</span>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-start font-sitka">
+                                <span class="text-primary w-32 font-semibold">Staff Type:</span>
+                                <span class="text-primary flex-1">Non Academic</span>
+                            </div>
+                            <div class="flex items-start font-sitka">
+                                <span class="text-primary w-32 font-semibold">Phone Number: </span>
+                                <span class="text-primary flex-1"> +234810 000 0000</span>
+                            </div>
+                            <div class="flex items-start font-sitka">
+                                <span class="text-primary w-32 font-semibold">Email: </span>
+                                <span class="text-primary flex-1">myemail@email.com</span>
+                            </div>
+                            <div class="flex items-start font-sitka">
+                                <span class="text-primary w-32 font-semibold">Enrollment:</span>
+                                <span class="text-primary flex-1">11/1/2025</span>
+                            </div>
                         </div>
                     </div>
-                </div>
                 @endfor
             </div>
         </div>
@@ -302,25 +309,29 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 @for ($i = 1; $i <= 9; $i++)
                     <div class="bg-white rounded-lg border-4 border-orange50 p-4">
-                    <div class="flex items-start justify-between mb-3">
-                        <div class="flex flex-col gap-1">
-                            <h3 class="text-lg font-semibold text-primary font-sitka">Director</h3>
-                    <p class="text-xs text-primary font-sitka mb-3">School Director</p>
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex flex-col gap-1">
+                                <h3 class="text-lg font-semibold text-primary font-sitka">Director</h3>
+                                <p class="text-xs text-primary font-sitka mb-3">School Director</p>
+                            </div>
+                            <button class="text-gray-400 hover:text-primary">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
+                                </svg>
+                            </button>
                         </div>
-                        <button class="text-gray-400 hover:text-primary">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                            </svg>
-                        </button>
-                    </div>
 
 
-                    <div class="flex items-center gap-3 justify-center">
-                        <button class="border border-primary rounded-md px-5 py-2 text-primary text-xs font-semibold font-mulish hover:bg-primary hover:text-white flex-1">No. of staff: 1</button>
-                        <button onclick="openAssignStaffModal()" class="border border-accent rounded-md px-5 py-2 text-black font-semibold text-xs space-x-2 bg-accent hover:bg-accent-hover flex-1"><i class="fa-solid fa-plus"></i> Add Staff</button>
+                        <div class="flex items-center gap-3 justify-center">
+                            <button
+                                class="border border-primary rounded-md px-5 py-2 text-primary text-xs font-semibold font-mulish hover:bg-primary hover:text-white flex-1">No.
+                                of staff: 1</button>
+                            <button onclick="openAssignStaffModal()"
+                                class="border border-accent rounded-md px-5 py-2 text-black font-semibold text-xs space-x-2 bg-accent hover:bg-accent-hover flex-1"><i
+                                    class="fa-solid fa-plus"></i> Add Staff</button>
+                        </div>
                     </div>
-                </div>
                 @endfor
             </div>
         </div>
@@ -336,7 +347,7 @@
                     <p class="text-xs text-primary">Role: DIRECTOR</p>
                 </div>
                 <button onclick="closeAssignStaffModal()" class="text-gray-400 hover:text-gray-600 transition-colors">
-                   <i class="fa-regular fa-circle-xmark"></i>
+                    <i class="fa-regular fa-circle-xmark"></i>
                 </button>
             </div>
 
@@ -347,25 +358,24 @@
                     <label class="text-sm font-medium text-primary bg-white px-1 py-0.5 absolute left-5 -top-3">
                         Select Staff
                     </label>
-                        <select
-                            class="w-full outline-none text-primary text-sm">
-                            <option value="">Select...</option>
-                            <option value="staff1">John Doe - Teacher</option>
-                            <option value="staff2">Jane Smith - Administrator</option>
-                            <option value="staff3">David Brown - Director</option>
-                            <option value="staff4">Sarah Johnson - Teacher</option>
-                        </select>
+                    <select class="w-full outline-none text-primary text-sm">
+                        <option value="">Select...</option>
+                        <option value="staff1">John Doe - Teacher</option>
+                        <option value="staff2">Jane Smith - Administrator</option>
+                        <option value="staff3">David Brown - Director</option>
+                        <option value="staff4">Sarah Johnson - Teacher</option>
+                    </select>
                 </div>
             </div>
 
             <!-- Modal Footer -->
             <div class="flex items-center justify-end gap-3 px-6 py-4">
                 <button onclick="closeAssignStaffModal()"
-                    class="px-6 py-2 border border-primary rounded-md text-primary text-sm font-sitka hover:bg-primary hover:text-white transition-colors font-semibold"
-                    >
+                    class="px-6 py-2 border border-primary rounded-md text-primary text-sm font-sitka hover:bg-primary hover:text-white transition-colors font-semibold">
                     Cancel
                 </button>
-                <button class="px-6 py-2 rounded-lg font-semibold transition-colors text-sm border border-accent text-black font-sitka bg-accent hover:bg-accent-hover">
+                <button
+                    class="px-6 py-2 rounded-lg font-semibold transition-colors text-sm border border-accent text-black font-sitka bg-accent hover:bg-accent-hover">
                     Save & Apply
                 </button>
             </div>
@@ -427,45 +437,44 @@
                 showTab('staff');
             });
 
-               document.addEventListener("DOMContentLoaded", () => {
-            const buttons = document.querySelectorAll(".more-btn");
-            console.log('clicked')
+            document.addEventListener("DOMContentLoaded", () => {
+                const buttons = document.querySelectorAll(".more-btn");
+                console.log('clicked')
 
-            function closeAllMenus() {
-                document.querySelectorAll(".action-menu").forEach(menu => {
-                    menu.classList.add("opacity-0", "scale-95", "pointer-events-none");
-                    menu.classList.remove("opacity-100", "scale-100");
+                function closeAllMenus() {
+                    document.querySelectorAll(".action-menu").forEach(menu => {
+                        menu.classList.add("opacity-0", "scale-95", "pointer-events-none");
+                        menu.classList.remove("opacity-100", "scale-100");
+                    });
+                }
+
+                buttons.forEach(btn => {
+                    const menu = btn.nextElementSibling;
+
+                    // CLICK → open
+                    btn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+
+                        const isOpen = menu.classList.contains("opacity-100");
+
+                        closeAllMenus();
+
+                        if (!isOpen) {
+                            menu.classList.remove("opacity-0", "scale-95", "pointer-events-none");
+                            menu.classList.add("opacity-100", "scale-100");
+                        }
+                    });
+
+                    // DOUBLE CLICK → force close
+                    btn.addEventListener("dblclick", (e) => {
+                        e.stopPropagation();
+                        closeAllMenus();
+                    });
                 });
-            }
 
-            buttons.forEach(btn => {
-                const menu = btn.nextElementSibling;
-
-                // CLICK → open
-                btn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-
-                    const isOpen = menu.classList.contains("opacity-100");
-
-                    closeAllMenus();
-
-                    if (!isOpen) {
-                        menu.classList.remove("opacity-0", "scale-95", "pointer-events-none");
-                        menu.classList.add("opacity-100", "scale-100");
-                    }
-                });
-
-                // DOUBLE CLICK → force close
-                btn.addEventListener("dblclick", (e) => {
-                    e.stopPropagation();
-                    closeAllMenus();
-                });
+                // click outside
+                document.addEventListener("click", closeAllMenus);
             });
-
-            // click outside
-            document.addEventListener("click", closeAllMenus);
-        });
-
         </script>
     @endpush
 
