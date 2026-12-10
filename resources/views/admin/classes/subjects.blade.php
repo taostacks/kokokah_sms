@@ -123,66 +123,33 @@
                     class="w-full pl-10 pr-4 py-4 text-body5 text-search bg-white shadow-sm rounded-full focus:ring-2 focus:ring-rimary focus:border-transparent">
             </div>
             <section class="grid grid-cols-1 lg:grid-cols-4 gap-4">
-                <div class="px-4 py-5 space-y-4 border-4 rounded-2xl border-orange50">
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="w-14 h-14 rounded-full bg-primary flex justify-center items-center"><i
-                                class="fa-solid fa-user-astronaut text-white"></i></div>
-                        <button class="hover:text-grey400 transition-all"><i
-                                class="fa-solid fa-ellipsis-vertical "></i></button>
+                @for ($i = 1; $i <= 8; $i++)
+                    <div class="px-4 py-5 space-y-4 border-4 rounded-2xl border-orange50">
+                        <div class="flex items-start justify-between gap-4 relative">
+                            <div class="w-14 h-14 rounded-full bg-primary flex justify-center items-center"><i
+                                    class="fa-solid fa-user-astronaut text-white"></i></div>
+                            <button class="hover:text-grey400 transition-all more-btn"><i
+                                    class="fa-solid fa-ellipsis-vertical "></i></button>
+                            <div
+                                class="action-menu opacity-0 scale-95 pointer-events-none absolute right-2 top-8 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50 transition-all duration-200 ease-out">
+                                <button
+                                    class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100">
+                                    <i class="fa-regular fa-eye"></i>View Profile</button>
+                                <button onclick="openTransferStudentrModal()"
+                                    class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100"><i
+                                        class="fa-solid fa-right-left"></i>Transfer student</button>
+
+                                <button
+                                    class=" w-full text-left px-4 py-2 text-body5 font-sitka text-primary flex items-center gap-2 hover:bg-gray-100"><i
+                                        class="fa-solid fa-user-minus"></i>Remove from class</button>
+                            </div>
+                        </div>
+                        <div class="">
+                            <h4 class="text-primary text-lg font-sitka font-bold">Emmanuel Sanusi Lamido</h4>
+                            <p class="text-primary text-xs font-medium">Jss 1 - 1-A</p>
+                        </div>
                     </div>
-                    <div class="">
-                        <h4 class="text-primary text-lg font-sitka font-bold">Emmanuel Sanusi Lamido</h4>
-                        <p class="text-primary text-xs font-medium">Jss 1 - 1-A</p>
-                    </div>
-                </div>
-                <div class="px-4 py-5 space-y-4 border-4 rounded-2xl border-orange50">
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="w-14 h-14 rounded-full bg-primary flex justify-center items-center"><i
-                                class="fa-solid fa-user-astronaut text-white"></i></div>
-                        <button class="hover:text-grey400 transition-all"><i
-                                class="fa-solid fa-ellipsis-vertical "></i></button>
-                    </div>
-                    <div class="">
-                        <h4 class="text-primary text-lg font-sitka font-bold">Emmanuel Sanusi Lamido</h4>
-                        <p class="text-primary text-xs font-medium">Jss 1 - 1-A</p>
-                    </div>
-                </div>
-                <div class="px-4 py-5 space-y-4 border-4 rounded-2xl border-orange50">
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="w-14 h-14 rounded-full bg-primary flex justify-center items-center"><i
-                                class="fa-solid fa-user-astronaut text-white"></i></div>
-                        <button class="hover:text-grey400 transition-all"><i
-                                class="fa-solid fa-ellipsis-vertical "></i></button>
-                    </div>
-                    <div class="">
-                        <h4 class="text-primary text-lg font-sitka font-bold">Emmanuel Sanusi Lamido</h4>
-                        <p class="text-primary text-xs font-medium">Jss 1 - 1-A</p>
-                    </div>
-                </div>
-                <div class="px-4 py-5 space-y-4 border-4 rounded-2xl border-orange50">
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="w-14 h-14 rounded-full bg-primary flex justify-center items-center"><i
-                                class="fa-solid fa-user-astronaut text-white"></i></div>
-                        <button class="hover:text-grey400 transition-all"><i
-                                class="fa-solid fa-ellipsis-vertical "></i></button>
-                    </div>
-                    <div class="">
-                        <h4 class="text-primary text-lg font-sitka font-bold">Emmanuel Sanusi Lamido</h4>
-                        <p class="text-primary text-xs font-medium">Jss 1 - 1-A</p>
-                    </div>
-                </div>
-                <div class="px-4 py-5 space-y-4 border-4 rounded-2xl border-orange50">
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="w-14 h-14 rounded-full bg-primary flex justify-center items-center"><i
-                                class="fa-solid fa-user-astronaut text-white"></i></div>
-                        <button class="hover:text-grey400 transition-all"><i
-                                class="fa-solid fa-ellipsis-vertical "></i></button>
-                    </div>
-                    <div class="">
-                        <h4 class="text-primary text-lg font-sitka font-bold">Emmanuel Sanusi Lamido</h4>
-                        <p class="text-primary text-xs font-medium">Jss 1 - 1-A</p>
-                    </div>
-                </div>
+                @endfor
             </section>
             <div class="flex align-items-center justify-end mt-5">
                 <button
@@ -205,8 +172,7 @@
                     <thead class=" border-b border-gray-200">
                         <tr>
                             <th class="px-6 py-3 text-left">
-                                <input type="checkbox"
-                                    class="rounded border-primary text-orange-400 focus:ring-orange-500">
+                                <input type="checkbox" class="rounded border-primary text-orange-400 focus:ring-orange-500">
                             </th>
                             <th class="px-6 py-3 text-left text-xs text-black font-semibold font-sitka tracking-wider">
                                 Name</th>
@@ -220,8 +186,7 @@
                         <!-- Subject 1 -->
                         <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4">
-                                <input type="checkbox"
-                                    class="rounded border-primary text-orange-400 focus:ring-orange-500">
+                                <input type="checkbox" class="rounded border-primary text-orange-400 focus:ring-orange-500">
                             </td>
                             <td class="px-6 py-4">
                                 <a href="#" class="text-sm font-medium text-primary font-sitka">English
@@ -757,7 +722,8 @@
     </div>
 
     <!-- Add Subject Teacher Modal -->
-    <div id="addSubjectTeacherModal" class="fixed inset-0 bg-primary/50 hidden items-center justify-center z-50 font-sitka">
+    <div id="addSubjectTeacherModal"
+        class="fixed inset-0 bg-primary/50 hidden items-center justify-center z-50 font-sitka">
         <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
             <!-- Modal Header -->
             <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
@@ -771,38 +737,24 @@
             <!-- Modal Body -->
             <div class="px-6 py-6 space-y-4">
                 <!-- Select Teacher -->
-                <div class="border-[1.5px] border-primary rounded-xl relative px-4 py-3 mt-3">
+                <div class="border-[1.5px] border-primary rounded-xl relative px-4 py-3 mt-3 ">
                     <label class="text-sm font-medium text-primary bg-white px-1 py-0.5 absolute left-5 -top-3">
                         Select Teacher
                     </label>
-                    <select
-                        class="w-full outline-none text-primary text-sm">
-                        <option value="">Select...</option>
-                        <option value="teacher1">Mark John</option>
-                        <option value="teacher2">Sarah Williams</option>
-                        <option value="teacher3">David Brown</option>
-                        <option value="teacher4">Emily Davis</option>
-                    </select>
-                </div>
+                    <div class="w-full outline-none text-primary text-sm flex items-center gap-2 justify-between relative">
+                        <div class="flex justify-between items-center flex-1">
+                            <span class="bg-primary/30 text-accentGreen text-xs px-1 py-0.5 rounded-full ">Mark John</span>
+                            <button><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <button id='changeTeacherBtn' class="w-3 h-3"><i class="fa-solid fa-chevron-down"></i></button>
+                        <div id='changeTeacherDropdown'
+                            class="hidden w-full h-30 overflow-y-auto rounded-2xl shadow-2xs bg-white absolute top-9 left-0 z-30">
 
-                <!-- Selected Teacher Tag -->
-                <div>
-                    <label class="block text-sm font-medium text-primary font-sitka mb-2">
-                        Selected Teacher
-                    </label>
-                    <div class="flex flex-wrap gap-2">
-                        <span
-                            class="inline-flex items-center px-3 py-1.5 bg-orange-100 text-orange-600 text-sm rounded-md border border-orange-300">
-                            Mark John
-                            <button type="button" class="ml-2 text-orange-600 hover:text-orange-800">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                            </button>
-                        </span>
+                        </div>
                     </div>
                 </div>
+
+
             </div>
 
             <!-- Modal Footer -->
@@ -811,7 +763,8 @@
                     class="px-6 py-2 border border-primary text-primary font-sitka rounded-lg hover:bg-gray-50 transition-colors font-medium">
                     Cancel
                 </button>
-                <button class="px-6 py-2 rounded-lg font-medium transition-colors bg-accent hover:bg-accent-hover text-black">
+                <button
+                    class="px-6 py-2 rounded-lg font-medium transition-colors bg-accent hover:bg-accent-hover text-black">
                     Save
                 </button>
             </div>
@@ -886,6 +839,68 @@
         </div>
     </div>
 
+
+    <!-- Transfer Student Modal -->
+    <div id="transferStudentModal" class="fixed inset-0 bg-primary/40 hidden items-center justify-center z-50"
+        style="font-family: 'Sitka', Georgia, serif;">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-xl mx-4">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-end px-6 py-2">
+                {{-- <h3 class="text-lg font-semibold" style="color: #004A53;">Edit Subject</h3> --}}
+
+                <button onclick="closeTransferStudentModal()" class="text-gray-400 hover:text-primary transition-colors">
+                    <i class="fa-regular fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="px-6 py-6 flex flex-col gap-8">
+                <div class="mb-4">
+                    <label class="block text-base font-semibold text-primary font-fredoka mb-3">
+                        Transfer Student
+                    </label>
+                    <div class="border-[1.5px] col-span-2 border-primary rounded-xl relative px-4 py-4 mt-3 w-full">
+                        <label class="text-sm font-medium text-primary bg-white px-1 py-0.5 absolute left-5 -top-3">
+                            Student name
+                        </label>
+
+                        <div name=""
+                            class="flex items-center w-fit gap-2 bg-primary/10 rounded-full py-1 px-2 text-primary text-sm">
+                            <p>Elene Smith (003)</p>
+                            <button><i class="fa-solid fa-xmark"></i></button>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-base font-semibold text-primary font-fredoka mb-3">
+                        Transferring to
+                    </label>
+                    <div class="border-[1.5px] col-span-2 border-primary rounded-xl relative px-4 py-4 mt-3 w-full">
+                        <label class="text-sm font-medium text-primary bg-white px-1 py-0.5 absolute left-5 -top-3">
+                            Select New Class
+                        </label>
+
+                        <select name="parent[]" class="w-full outline-none text-primary text-sm">
+                            <option value="">Select...</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="flex items-center justify-end gap-3 px-6 py-4">
+                <button onclick="closeEditSubjectModal()"
+                    class="px-6 py-2 border border-primary text-primary font-sitka rounded-lg hover:bg-gray-50 transition-colors font-medium">
+                    Cancel
+                </button>
+                <button class="px-6 py-2 rounded-lg font-medium transition-colors font-sitka bg-accent text-black">
+                    Transfer
+                </button>
+            </div>
+        </div>
+    </div>
+
     @push('scripts')
         <script>
             function showTab(tabName) {
@@ -951,6 +966,23 @@
                 }
             }
 
+            // Transfer Student Modal functions
+            function openTransferStudentrModal() {
+                const modal = document.getElementById('transferStudentModal');
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            }
+
+            function closeTransferStudentModal() {
+                const modal = document.getElementById('transferStudentModal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            }
+
             // Close modal when clicking outside
             document.addEventListener('click', function(event) {
                 if (event.target.id === 'addSubjectTeacherModal') {
@@ -960,6 +992,57 @@
                     closeEditSubjectModal();
                 }
             });
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const buttons = document.querySelectorAll(".more-btn");
+                console.log('clicked')
+
+                function closeAllMenus() {
+                    document.querySelectorAll(".action-menu").forEach(menu => {
+                        menu.classList.add("opacity-0", "scale-95", "pointer-events-none");
+                        menu.classList.remove("opacity-100", "scale-100");
+                    });
+                }
+
+                buttons.forEach(btn => {
+                    const menu = btn.nextElementSibling;
+
+                    // CLICK → open
+                    btn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+
+                        const isOpen = menu.classList.contains("opacity-100");
+
+                        closeAllMenus();
+
+                        if (!isOpen) {
+                            menu.classList.remove("opacity-0", "scale-95", "pointer-events-none");
+                            menu.classList.add("opacity-100", "scale-100");
+                        }
+                    });
+
+                    // DOUBLE CLICK → force close
+                    btn.addEventListener("dblclick", (e) => {
+                        e.stopPropagation();
+                        closeAllMenus();
+                    });
+                });
+
+                // click outside
+                document.addEventListener("click", closeAllMenus);
+            });
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const changeTeacherBtn = document.querySelector('#changeTeacherBtn')
+                const changeTeacherDropdown = document.querySelector('#changeTeacherDropdown')
+
+                changeTeacherBtn.addEventListener('click', () => {
+                    changeTeacherDropdown.classList.toggle('hidden');
+                    changeTeacherDropdown.classList.toggle('flex');
+
+                })
+
+            })
         </script>
     @endpush
 
